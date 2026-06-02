@@ -1,0 +1,229 @@
+paths:
+  portfolio_file: "data/portfolio.xlsx"
+  output_dir: "output/"
+  history_dir: "data/history/"
+  log_dir: "logs/"
+
+excel:
+  sheet_name: "持仓总表"
+  columns:
+    code: "代码"
+    name: "名称"
+    type: "类型"
+    asset_class: "资产大类"
+    quantity: "持仓数量"
+    cost_price: "成本价"
+    latest_price: "最新价格/净值"
+    market_value: "持仓市值"
+    position_ratio: "仓位比例"
+    channel: "买入渠道"
+    status: "状态标记"
+    target_position: "目标仓位%"
+    buy_date: "买入日期"
+    pnl_pct: "浮动盈亏%"
+    drawdown_pct: "单只回撤%"
+    redeemed: "是否已赎回"
+
+allocation_targets:
+  股票: 0.36
+  混合基金: 0.24
+  固收: 0.20
+  现金: 0.18
+  其他: 0.02
+
+alerts:
+  single_position_max: 0.12
+  single_class_max: 0.35
+  total_equity_max: 0.80
+  drawdown_yellow: -0.05
+  drawdown_red: -0.10
+  deviation_warn: 0.05
+
+cash_like_codes:
+  - "004286"
+  - "8926"
+  - "MS040207"
+  - "ZY040209"
+  - "ZX040228"
+  - "YC040211"
+  - "JX040217"
+  - "217022"
+  - "022034"
+
+data_source:
+  retry_times: 3
+  retry_delay: 5
+
+
+# ===== 阶段3：信号参数 =====
+signals:
+  enabled: true
+  # 布林线参数
+  bollinger:
+    window: 20
+    std_dev: 2
+  # 趋势判断
+  trend:
+    ma_period: 60
+    slope_days: 5
+    up_threshold: 0.001
+    down_threshold: -0.001
+  # 信号灯规则
+  rules:
+    green:
+      boll_position_max: 20
+      drawdown_max: -0.03
+      position_below_target: true
+    red:
+      boll_position_min: 80
+      position_above_target_ratio: 1.2
+  # 历史数据设置
+signal:
+  history:
+    min_days: 120
+    fetch_days: 250
+  # 排除以下类型（不出信号）
+  exclude_types:
+    - "货币基金"
+    - "现金管理"
+  # 只对这些渠道出信号（只场内）
+  include_channels:
+    - "场内"
+
+# ===== 阶段4：回测与验证 =====
+backtest:
+  enabled: true
+  # 数据周期（年）
+  years: 3
+  # 初始资金
+  initial_cash: 100000
+  # 资产大类权重分配（类内等权）
+  class_weights:
+    股票: 0.40
+    ETF: 0.30
+    混合基金: 0.20
+    固收: 0.10
+  # 布林线策略参数
+  strategy:
+    boll_window: 20
+    boll_std: 2.0
+    # 买入条件：布林位置低于此值
+    buy_threshold: 20
+    # 卖出条件：布林位置高于此值
+    sell_threshold: 80
+    # 每次调仓比例（1/4仓）
+    rebalance_fraction: 0.25
+    # 量能确认
+    volume:
+      # 缩量确认买入：当日换手率 < 过去20日均值 × shrink_ratio
+      shrink_ratio: 0.7
+      # 放量确认卖出：当日换手率 > 过去20日均值 × expand_ratio
+      expand_ratio: 1.5
+      # 换手率均线周期
+      turnover_ma: 20
+
+# ===== 信号验证 =====
+validation:
+  enabled: true
+  # 验证窗口（信号发出后N天的表现）
+  windows: [5, 10, 20]
+  # 绿灯成功标准：N天后涨幅超过此值
+  green_success_pct: 0.02
+  # 红灯成功标准：N天后跌幅超过此值
+  red_success_pct: -0.02
+
+
+# ===== ATR配置 =====
+atr:
+  window: 14
+  # ATR > 历史均值 × 此倍数时，绿灯降为黄灯
+  volatility_threshold: 1.5
+
+# ===== 股票池与组合管理 =====
+pool:
+  valid_status: ["可交易"]
+  observe_status: ["观察"]
+  blocked_status: ["禁入"]
+  special_override:
+    涨停: {signal: "红", reason: "涨停封板不追高"}
+    跌停: {signal: "灰", reason: "跌停无法交易"}
+    跳空: {signal: "黄", reason: "跳空观察一天"}
+    财报窗口: {signal: "灰", reason: "财报窗口暂停交易"}
+    重大公告: {signal: "灰", reason: "等公告落地"}
+
+  # 流动性判断（日均成交额，万元）- 按品种类型区分
+  liquidity:
+    股票:
+      high: 5000
+      medium: 1000
+    宽基:
+      high: 50000
+      medium: 10000
+    行业ETF:
+      high: 10000
+      medium: 2000
+    债券:
+      high: 3000
+      medium: 500
+    默认:
+      high: 5000
+      medium: 1000
+
+  # 市值分层（亿元）- 按板块区分
+  market_cap:
+    主板:
+      large: 1000
+      medium: 100
+    创业板:
+      large: 100
+      medium: 10
+    科创板:
+      large: 100
+      medium: 10
+    ETF:
+      large: 100
+      medium: 10
+
+  # 小盘/低流动性限制
+  constraints:
+    small_cap_max_position: 0.08
+    low_liquidity_max_signal: "黄"
+    small_and_low_max_position: 0.05
+
+# ===== 行业集中度限制 =====
+industry:
+  default_max: 0.15
+  exceptions:
+    宽基: 0.25
+    债券: 0.30
+    货币: 1.0
+    黄金: 0.15
+
+# ===== 基金清理配置 =====
+fund_cleanup:
+  enabled: true
+  drawdown_threshold: -0.15       # 回撤超15%触发
+  underperform_months: 3          # 连续跑输基准月数
+  high_fee_threshold: 0.015       # 年费>1.5%标记
+  # 分批模板
+  batch_template:
+    total_ratio: 1.0
+    batch_1: 0.30
+    batch_2: 0.30
+    batch_3: 0.25
+    cash_reserve: 0.15
+
+# ===== 再平衡配置 =====
+rebalance:
+  frequency: weekly          # weekly / monthly / always
+  trigger_day: 26            # monthly模式的触发日
+  deviation_threshold: 0.02  # 偏离>2%才纳入再平衡
+  min_trade_amount: 500      # 最小交易金额（元）
+  cash_reserve: 0.15         # 保留15%现金
+
+
+# =====止损配置=====
+stop_loss:
+  high_volatility: 0.08    # 高波动题材股：8%
+  core_asset: 0.12         # 行业龙头/核心资产/ETF：12%
+  class_drawdown: 0.10     # 单类资产回撤10%收缩权益仓位

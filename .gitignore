@@ -1,0 +1,11 @@
+# 数据文件
+*.csv
+
+# 备份文件
+*backup*
+
+# 输出目录
+output/
+
+# 历史数据
+data/history/~

@@ -1,0 +1,1401 @@
+2026-05-21 11:22:10,350 [INFO] ==================================================
+2026-05-21 11:22:10,351 [INFO] 持仓监控启动 [快速模式] 2026-05-21 11:22
+2026-05-21 11:22:10,351 [INFO] ==================================================
+2026-05-21 11:22:10,352 [INFO] >>> 第1步：读取持仓表
+2026-05-21 11:22:10,352 [INFO] 读取文件: data/portfolio.xlsx, Sheet: 持仓总表
+2026-05-21 11:22:10,610 [ERROR] 运行出错: Pandas requires version '3.1.5' or newer of 'openpyxl' (version '3.1.2' currently installed).
+Traceback (most recent call last):
+  File "D:\Finance\portfolio-monitor\main.py", line 61, in main
+    df = load_portfolio(
+         ^^^^^^^^^^^^^^^
+  File "D:\Finance\portfolio-monitor\src\data_loader.py", line 11, in load_portfolio
+    df = pd.read_excel(file_path, sheet_name=sheet_name, dtype={columns['code']: str})
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Program Files\Python\311\Lib\site-packages\pandas\io\excel\_base.py", line 481, in read_excel
+    io = ExcelFile(
+         ^^^^^^^^^^
+  File "D:\Program Files\Python\311\Lib\site-packages\pandas\io\excel\_base.py", line 1621, in __init__
+    self._reader = self._engines[engine](
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Program Files\Python\311\Lib\site-packages\pandas\io\excel\_openpyxl.py", line 559, in __init__
+    import_optional_dependency("openpyxl")
+  File "D:\Program Files\Python\311\Lib\site-packages\pandas\compat\_optional.py", line 187, in import_optional_dependency
+    raise ImportError(msg)
+ImportError: Pandas requires version '3.1.5' or newer of 'openpyxl' (version '3.1.2' currently installed).
+2026-05-21 11:23:51,039 [INFO] ==================================================
+2026-05-21 11:23:51,040 [INFO] 持仓监控启动 [快速模式] 2026-05-21 11:23
+2026-05-21 11:23:51,040 [INFO] ==================================================
+2026-05-21 11:23:51,040 [INFO] >>> 第1步：读取持仓表
+2026-05-21 11:23:51,041 [INFO] 读取文件: data/portfolio.xlsx, Sheet: 持仓总表
+2026-05-21 11:23:51,319 [INFO] 加载 748 条活跃持仓
+2026-05-21 11:23:51,320 [INFO] >>> 第2步：拉取行情
+2026-05-21 11:23:51,320 [INFO] 拉取场内全市场行情...
+2026-05-21 11:25:19,010 [INFO] 场内行情成功，共 5854 只
+2026-05-21 11:25:19,031 [WARNING] 场内 512690 未匹配到行情
+2026-05-21 11:25:19,035 [WARNING] 场内 516290 未匹配到行情
+2026-05-21 11:25:19,036 [WARNING] 场内 588700 未匹配到行情
+2026-05-21 11:25:19,038 [WARNING] 场内 159883 未匹配到行情
+2026-05-21 11:25:19,039 [WARNING] 场内 159859 未匹配到行情
+2026-05-21 11:25:19,040 [WARNING] 场内 159851 未匹配到行情
+2026-05-21 11:25:19,048 [WARNING] 场内 515630 未匹配到行情
+2026-05-21 11:25:19,049 [WARNING] 场内 159993 未匹配到行情
+2026-05-21 11:25:19,051 [WARNING] 场内 513090 未匹配到行情
+2026-05-21 11:25:19,052 [WARNING] 场内 588780 未匹配到行情
+2026-05-21 11:25:19,053 [WARNING] 场内 588830 未匹配到行情
+2026-05-21 11:25:19,055 [WARNING] 场内 512890 未匹配到行情
+2026-05-21 11:25:19,058 [WARNING] 场内 164824 未匹配到行情
+2026-05-21 11:25:19,059 [WARNING] 场内 513500 未匹配到行情
+2026-05-21 11:25:19,061 [WARNING] 场内 520670 未匹配到行情
+2026-05-21 11:25:19,061 [WARNING] 场内 518880 未匹配到行情
+2026-05-21 11:25:19,064 [WARNING] 场内 159516 未匹配到行情
+2026-05-21 11:25:19,066 [WARNING] 场内 588730 未匹配到行情
+2026-05-21 11:25:19,089 [INFO] [快速模式-仅场内] 共拉取 11 只行情
+2026-05-21 11:25:19,091 [INFO] >>> 第3步：计算市值和盈亏
+2026-05-21 11:25:19,118 [INFO] 更新 22 只市值
+2026-05-21 11:25:19,120 [INFO] 总市值: 273,919.87 元
+2026-05-21 11:25:19,293 [INFO] >>> 第4步：预警检查
+2026-05-21 11:25:19,336 [INFO] 预警: 9红 5黄
+2026-05-21 11:25:19,337 [INFO] >>> 第5步：生成报告
+2026-05-21 11:25:19,577 [INFO] 报告生成: output\持仓监控_快速_20260521_1125.xlsx
+2026-05-21 11:25:19,577 [INFO] >>> 第6步：保存快照
+2026-05-21 11:25:19,854 [INFO] ==================================================
+2026-05-21 11:25:19,855 [INFO] 运行完成！
+2026-05-21 11:25:19,856 [INFO] 报告位置: output\持仓监控_快速_20260521_1125.xlsx
+2026-05-21 11:25:19,856 [INFO] 总资产: 273,919.87 元
+2026-05-21 11:25:19,857 [INFO] 预警: 9 红, 5 黄
+2026-05-21 11:25:19,857 [INFO] ==================================================
+2026-05-21 11:44:51,796 [INFO] ==================================================
+2026-05-21 11:44:51,797 [INFO] 持仓监控启动 [快速模式] 2026-05-21 11:44
+2026-05-21 11:44:51,797 [INFO] ==================================================
+2026-05-21 11:44:51,797 [INFO] >>> 第1步：读取持仓表
+2026-05-21 11:44:51,797 [INFO] 读取文件: data/portfolio.xlsx, Sheet: 持仓总表
+2026-05-21 11:44:52,099 [INFO] 加载 748 条活跃持仓
+2026-05-21 11:44:52,100 [INFO] >>> 第2步：拉取行情
+2026-05-21 11:44:52,100 [INFO] 拉取场内股票行情...
+2026-05-21 11:46:16,061 [INFO] 股票行情成功，共 5854 只
+2026-05-21 11:46:16,062 [INFO] 拉取场内ETF行情...
+2026-05-21 11:46:35,701 [INFO] ETF行情成功，共 1473 只
+2026-05-21 11:46:35,763 [WARNING] ETF 164824 未匹配到行情
+2026-05-21 11:46:35,800 [INFO] [快速模式-仅场内] 共拉取 28 只行情
+2026-05-21 11:46:35,801 [INFO] >>> 第3步：计算市值和盈亏
+2026-05-21 11:46:35,827 [INFO] 更新 39 只市值
+2026-05-21 11:46:35,830 [INFO] 总市值: 308,886.27 元
+2026-05-21 11:46:35,994 [INFO] >>> 第4步：预警检查
+2026-05-21 11:46:36,067 [INFO] 预警: 13红 8黄
+2026-05-21 11:46:36,068 [INFO] >>> 第5步：生成报告
+2026-05-21 11:46:36,259 [INFO] 报告生成: output\持仓监控_快速_20260521_1146.xlsx
+2026-05-21 11:46:36,264 [INFO] >>> 第6步：保存快照
+2026-05-21 11:46:36,467 [INFO] ==================================================
+2026-05-21 11:46:36,468 [INFO] 运行完成！
+2026-05-21 11:46:36,469 [INFO] 报告位置: output\持仓监控_快速_20260521_1146.xlsx
+2026-05-21 11:46:36,469 [INFO] 总资产: 308,886.27 元
+2026-05-21 11:46:36,470 [INFO] 预警: 13 红, 8 黄
+2026-05-21 11:46:36,470 [INFO] ==================================================
+2026-05-21 11:54:16,806 [INFO] ==================================================
+2026-05-21 11:54:16,807 [INFO] 持仓监控启动 [完整模式] 2026-05-21 11:54
+2026-05-21 11:54:16,807 [INFO] ==================================================
+2026-05-21 11:54:16,808 [INFO] >>> 第1步：读取持仓表
+2026-05-21 11:54:16,808 [INFO] 读取文件: data/portfolio.xlsx, Sheet: 持仓总表
+2026-05-21 11:54:17,135 [INFO] 加载 748 条活跃持仓
+2026-05-21 11:54:17,135 [INFO] >>> 第2步：拉取行情
+2026-05-21 11:54:17,135 [INFO] 拉取场内股票行情...
+2026-05-21 11:54:25,648 [ERROR] 股票行情拉取失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-05-21 11:54:25,650 [INFO] 拉取场内ETF行情...
+2026-05-21 11:54:46,024 [INFO] ETF行情成功，共 1473 只
+2026-05-21 11:55:21,490 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:55:27,191 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:55:32,825 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:55:33,948 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:55:39,485 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:55:45,111 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:55:46,122 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:55:51,528 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:55:57,085 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:55:58,207 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:56:03,742 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:56:09,386 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:56:10,531 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:56:16,144 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:56:21,764 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:56:22,667 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:56:28,119 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:56:33,651 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:56:34,892 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:56:40,438 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:56:45,847 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:56:46,957 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:56:52,512 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:56:58,219 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:56:59,345 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:57:04,857 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:57:10,414 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:57:11,426 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:57:16,956 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:57:22,460 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:57:23,376 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:57:28,941 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:57:34,476 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:57:35,571 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:57:41,107 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:57:46,864 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:57:47,875 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:57:53,473 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:57:59,052 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:58:00,173 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:58:05,801 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:58:11,436 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:58:12,463 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:58:18,098 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:58:23,732 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:58:24,956 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:58:30,506 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:58:36,114 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:58:37,241 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:58:42,772 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:58:48,414 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:58:49,474 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:58:55,059 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:59:00,579 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:59:01,827 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:59:07,461 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:59:13,081 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:59:14,108 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:59:19,633 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:59:25,169 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:59:26,185 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:59:31,718 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:59:37,352 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:59:38,474 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:59:44,005 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:59:49,636 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:59:50,843 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 11:59:56,396 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:00:02,038 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:00:03,059 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:00:08,688 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:00:14,321 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:00:15,490 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:00:21,084 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:00:26,711 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:00:27,837 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:00:33,527 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:00:39,099 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:00:40,242 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:00:45,874 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:00:51,449 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:00:52,548 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:00:58,190 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:01:03,885 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:01:05,010 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:01:10,500 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:01:16,165 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:01:17,293 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:01:22,928 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:01:28,465 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:01:29,464 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:01:35,014 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:01:40,555 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:01:41,671 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:01:47,300 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:01:52,737 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:01:53,856 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:01:59,510 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:02:05,124 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:02:06,140 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:02:11,670 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:02:17,304 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:02:18,322 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:02:23,863 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:02:29,470 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:02:30,609 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:02:36,245 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:02:41,749 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:02:42,798 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:02:48,439 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:02:54,064 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:02:55,129 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:03:00,824 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:03:06,458 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:03:07,484 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:03:13,111 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:03:18,746 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:03:19,865 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:03:25,444 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:03:31,039 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:03:32,156 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:03:37,710 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:03:43,191 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:03:44,234 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:03:49,698 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:03:55,304 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:03:56,424 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:04:02,271 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:04:07,790 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:04:08,919 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:04:14,399 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:04:19,986 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:04:21,227 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:04:26,748 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:04:32,374 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:04:33,397 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:04:38,923 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:04:44,490 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:04:45,684 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:04:51,525 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:04:57,151 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:04:58,588 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:05:04,288 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:05:09,823 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:05:10,976 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:05:16,609 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:05:22,146 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:05:23,259 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:05:28,831 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:05:34,317 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:05:35,297 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:05:40,866 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:05:46,379 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:05:47,531 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:05:53,105 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:05:58,579 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:05:59,625 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:06:05,234 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:06:10,880 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:06:12,109 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:06:17,593 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:06:23,173 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:06:24,199 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:06:29,831 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:06:35,468 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:06:36,522 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:06:42,120 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:06:47,755 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:06:48,778 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:06:54,407 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:07:00,054 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:07:01,161 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:07:06,683 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:07:12,225 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:07:13,452 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:07:19,093 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:07:24,708 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:07:25,629 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:07:31,161 [WARNING] 基金 nan 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:07:36,791 [ERROR] 基金 nan 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:07:37,900 [WARNING] 基金 nan 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:10:54,356 [INFO] ==================================================
+2026-05-21 12:10:54,356 [INFO] 持仓监控启动 [完整模式] 2026-05-21 12:10
+2026-05-21 12:10:54,356 [INFO] ==================================================
+2026-05-21 12:10:54,356 [INFO] >>> 第1步：读取持仓表
+2026-05-21 12:10:54,356 [INFO] 读取文件: data/portfolio.xlsx, Sheet: 持仓总表
+2026-05-21 12:10:54,655 [INFO] 加载 748 条活跃持仓
+2026-05-21 12:10:54,656 [INFO] >>> 第2步：拉取行情
+2026-05-21 12:10:54,656 [INFO] 拉取场内股票行情...
+2026-05-21 12:11:02,031 [ERROR] 股票行情拉取失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-05-21 12:11:02,032 [INFO] 拉取场内ETF行情...
+2026-05-21 12:11:22,560 [INFO] ETF行情成功，共 1473 只
+2026-05-21 12:11:56,281 [WARNING] 基金 600036 第1次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:12:01,804 [WARNING] 基金 600036 第2次失败，5s后重试: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:12:07,450 [ERROR] 基金 600036 拉取失败（重试3次）: <anonymous>:2: SyntaxError: Unexpected token '<'
+<!doctype html>
+^
+
+SyntaxError: Unexpected token '<'
+
+2026-05-21 12:18:53,733 [INFO] ==================================================
+2026-05-21 12:18:53,733 [INFO] 持仓监控启动 [快速模式] 2026-05-21 12:18
+2026-05-21 12:18:53,733 [INFO] ==================================================
+2026-05-21 12:18:53,734 [INFO] >>> 第1步：读取持仓表
+2026-05-21 12:18:53,734 [INFO] 读取文件: data/portfolio.xlsx, Sheet: 持仓总表
+2026-05-21 12:18:54,008 [INFO] 加载 86 条活跃持仓
+2026-05-21 12:18:54,009 [INFO] >>> 第2步：拉取行情
+2026-05-21 12:18:54,009 [INFO] 拉取场内股票行情...
+2026-05-21 12:19:00,090 [ERROR] 股票行情拉取失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-05-21 12:19:00,092 [INFO] 拉取场内ETF行情...
+2026-05-21 12:19:21,073 [INFO] ETF行情成功，共 1473 只
+2026-05-21 12:19:21,104 [INFO] [快速模式-仅场内] 共拉取 17 只行情，跳过 0 条无效代码
+2026-05-21 12:19:21,105 [INFO] >>> 第3步：计算市值和盈亏
+2026-05-21 12:19:21,106 [ERROR] 运行出错: Invalid value '916.0' for dtype 'str'. Value should be a string or missing value, got 'float' instead.
+Traceback (most recent call last):
+  File "D:\Program Files\Python\311\Lib\site-packages\pandas\core\frame.py", line 4911, in _set_value
+    self._mgr.column_setitem(icol, iindex, value, inplace_only=True)
+  File "D:\Program Files\Python\311\Lib\site-packages\pandas\core\internals\managers.py", line 1526, in column_setitem
+    col_mgr.setitem_inplace(idx, value)
+  File "D:\Program Files\Python\311\Lib\site-packages\pandas\core\internals\managers.py", line 2234, in setitem_inplace
+    arr[indexer] = value
+    ~~~^^^^^^^^^
+  File "D:\Program Files\Python\311\Lib\site-packages\pandas\core\arrays\string_.py", line 865, in __setitem__
+    value = self._maybe_convert_setitem_value(value)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Program Files\Python\311\Lib\site-packages\pandas\core\arrays\string_.py", line 839, in _maybe_convert_setitem_value
+    raise TypeError(
+TypeError: Invalid value '916.0' for dtype 'str'. Value should be a string or missing value, got 'float' instead.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Finance\portfolio-monitor\main.py", line 79, in main
+    df = calculate_market_values(df, prices, columns, cash_codes)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Finance\portfolio-monitor\src\calculator.py", line 25, in calculate_market_values
+    df.at[idx, value_col] = row[quantity_col] * price
+    ~~~~~^^^^^^^^^^^^^^^^
+  File "D:\Program Files\Python\311\Lib\site-packages\pandas\core\indexing.py", line 2592, in __setitem__
+    return super().__setitem__(key, value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Program Files\Python\311\Lib\site-packages\pandas\core\indexing.py", line 2542, in __setitem__
+    self.obj._set_value(*key, value=value, takeable=self._takeable)
+  File "D:\Program Files\Python\311\Lib\site-packages\pandas\core\frame.py", line 4922, in _set_value
+    self.loc[index, col] = value
+    ~~~~~~~~^^^^^^^^^^^^
+  File "D:\Program Files\Python\311\Lib\site-packages\pandas\core\indexing.py", line 938, in __setitem__
+    iloc._setitem_with_indexer(indexer, value, self.name)
+  File "D:\Program Files\Python\311\Lib\site-packages\pandas\core\indexing.py", line 1953, in _setitem_with_indexer
+    self._setitem_with_indexer_split_path(indexer, value, name)
+  File "D:\Program Files\Python\311\Lib\site-packages\pandas\core\indexing.py", line 2044, in _setitem_with_indexer_split_path
+    self._setitem_single_column(loc, value, pi)
+  File "D:\Program Files\Python\311\Lib\site-packages\pandas\core\indexing.py", line 2181, in _setitem_single_column
+    self.obj._mgr.column_setitem(loc, plane_indexer, value)
+  File "D:\Program Files\Python\311\Lib\site-packages\pandas\core\internals\managers.py", line 1528, in column_setitem
+    new_mgr = col_mgr.setitem((idx,), value)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Program Files\Python\311\Lib\site-packages\pandas\core\internals\managers.py", line 607, in setitem
+    return self.apply("setitem", indexer=indexer, value=value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Program Files\Python\311\Lib\site-packages\pandas\core\internals\managers.py", line 445, in apply
+    applied = getattr(b, f)(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Program Files\Python\311\Lib\site-packages\pandas\core\internals\blocks.py", line 1667, in setitem
+    values[indexer] = value
+    ~~~~~~^^^^^^^^^
+  File "D:\Program Files\Python\311\Lib\site-packages\pandas\core\arrays\string_.py", line 865, in __setitem__
+    value = self._maybe_convert_setitem_value(value)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Program Files\Python\311\Lib\site-packages\pandas\core\arrays\string_.py", line 839, in _maybe_convert_setitem_value
+    raise TypeError(
+TypeError: Invalid value '916.0' for dtype 'str'. Value should be a string or missing value, got 'float' instead.
+2026-05-21 12:26:47,994 [INFO] ==================================================
+2026-05-21 12:26:47,995 [INFO] 持仓监控启动 [快速模式] 2026-05-21 12:26
+2026-05-21 12:26:47,995 [INFO] ==================================================
+2026-05-21 12:26:47,995 [INFO] >>> 第1步：读取持仓表
+2026-05-21 12:26:47,996 [INFO] 读取文件: data/portfolio.xlsx, Sheet: 持仓总表
+2026-05-21 12:26:48,365 [INFO] 加载 748 条活跃持仓
+2026-05-21 12:26:48,365 [INFO] >>> 第2步：拉取行情
+2026-05-21 12:26:48,421 [INFO] 需要拉取: 场内 28 只, 场外基金 38 只
+2026-05-21 12:26:48,422 [INFO] ========================================
+2026-05-21 12:26:48,422 [INFO] >>> 数据源1: AKShare（东方财富）
+2026-05-21 12:26:53,920 [WARNING] [AKShare] 股票行情失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-05-21 12:27:13,932 [INFO] [AKShare] ETF行情成功，共 1473 只
+2026-05-21 12:27:13,967 [INFO] [AKShare] 匹配 17 只
+2026-05-21 12:27:13,967 [INFO] >>> 数据源2: 腾讯财经（11 只未匹配）
+2026-05-21 12:27:14,219 [INFO] [腾讯] 匹配 11 只
+2026-05-21 12:27:14,219 [INFO] 快速模式：跳过场外基金
+2026-05-21 12:27:14,219 [INFO] ========================================
+2026-05-21 12:27:14,220 [INFO] 最终结果: 共获取 28 只行情
+2026-05-21 12:27:14,220 [INFO] >>> 第3步：计算市值和盈亏
+2026-05-21 12:27:14,291 [INFO] 更新 39 只市值
+2026-05-21 12:27:14,293 [INFO] 总市值: 308,886.27 元
+2026-05-21 12:27:14,514 [INFO] >>> 第4步：预警检查
+2026-05-21 12:27:14,610 [INFO] 预警: 13红 8黄
+2026-05-21 12:27:14,611 [INFO] >>> 第5步：生成报告
+2026-05-21 12:27:14,803 [INFO] 报告生成: output\持仓监控_快速_20260521_1227.xlsx
+2026-05-21 12:27:14,803 [INFO] >>> 第6步：保存快照
+2026-05-21 12:27:14,968 [INFO] ==================================================
+2026-05-21 12:27:14,969 [INFO] 运行完成！
+2026-05-21 12:27:14,970 [INFO] 报告位置: output\持仓监控_快速_20260521_1227.xlsx
+2026-05-21 12:27:14,970 [INFO] 总资产: 308,886.27 元
+2026-05-21 12:27:14,971 [INFO] 预警: 13 红, 8 黄
+2026-05-21 12:27:14,972 [INFO] ==================================================
+2026-05-21 12:29:31,785 [INFO] ==================================================
+2026-05-21 12:29:31,785 [INFO] 持仓监控启动 [完整模式] 2026-05-21 12:29
+2026-05-21 12:29:31,785 [INFO] ==================================================
+2026-05-21 12:29:31,786 [INFO] >>> 第1步：读取持仓表
+2026-05-21 12:29:31,786 [INFO] 读取文件: data/portfolio.xlsx, Sheet: 持仓总表
+2026-05-21 12:29:32,085 [INFO] 加载 748 条活跃持仓
+2026-05-21 12:29:32,085 [INFO] >>> 第2步：拉取行情
+2026-05-21 12:29:32,135 [INFO] 需要拉取: 场内 28 只, 场外基金 38 只
+2026-05-21 12:29:32,136 [INFO] ========================================
+2026-05-21 12:29:32,136 [INFO] >>> 数据源1: AKShare（东方财富）
+2026-05-21 12:30:03,757 [INFO] ==================================================
+2026-05-21 12:30:03,758 [INFO] 持仓监控启动 [完整模式] 2026-05-21 12:30
+2026-05-21 12:30:03,758 [INFO] ==================================================
+2026-05-21 12:30:03,758 [INFO] >>> 第1步：读取持仓表
+2026-05-21 12:30:03,758 [INFO] 读取文件: data/portfolio.xlsx, Sheet: 持仓总表
+2026-05-21 12:30:04,032 [INFO] 加载 748 条活跃持仓
+2026-05-21 12:30:04,034 [INFO] >>> 第2步：拉取行情
+2026-05-21 12:30:04,077 [INFO] 需要拉取: 场内 28 只, 场外基金 38 只
+2026-05-21 12:30:04,078 [INFO] ========================================
+2026-05-21 12:30:04,078 [INFO] >>> 数据源1: AKShare（东方财富）
+2026-05-21 12:30:10,891 [WARNING] [AKShare] 股票行情失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-05-21 12:30:31,863 [INFO] [AKShare] ETF行情成功，共 1473 只
+2026-05-21 12:30:31,907 [INFO] [AKShare] 匹配 17 只
+2026-05-21 12:30:31,908 [INFO] >>> 数据源2: 腾讯财经（11 只未匹配）
+2026-05-21 12:30:32,168 [INFO] [腾讯] 匹配 11 只
+2026-05-21 12:30:32,170 [INFO] >>> 场外基金净值拉取（38 只）
+2026-05-21 12:30:39,794 [INFO]   基金进度: 10/38
+2026-05-21 12:30:48,172 [INFO]   基金进度: 20/38
+2026-05-21 12:30:55,667 [INFO]   基金进度: 30/38
+2026-05-21 12:31:02,143 [INFO] [场外基金] 成功 38 只，失败 0 只
+2026-05-21 12:31:02,143 [INFO] ========================================
+2026-05-21 12:31:02,144 [INFO] 最终结果: 共获取 66 只行情
+2026-05-21 12:31:02,172 [INFO] >>> 第3步：计算市值和盈亏
+2026-05-21 12:31:02,245 [INFO] 更新 77 只市值
+2026-05-21 12:31:02,248 [INFO] 总市值: 371,709.05 元
+2026-05-21 12:31:02,462 [INFO] >>> 第4步：预警检查
+2026-05-21 12:31:02,568 [INFO] 预警: 17红 11黄
+2026-05-21 12:31:02,569 [INFO] >>> 第5步：生成报告
+2026-05-21 12:31:02,771 [INFO] 报告生成: output\持仓监控_完整_20260521_1231.xlsx
+2026-05-21 12:31:02,771 [INFO] >>> 第6步：保存快照
+2026-05-21 12:31:02,916 [INFO] ==================================================
+2026-05-21 12:31:02,916 [INFO] 运行完成！
+2026-05-21 12:31:02,918 [INFO] 报告位置: output\持仓监控_完整_20260521_1231.xlsx
+2026-05-21 12:31:02,918 [INFO] 总资产: 371,709.05 元
+2026-05-21 12:31:02,918 [INFO] 预警: 17 红, 11 黄
+2026-05-21 12:31:02,919 [INFO] ==================================================
+2026-05-21 12:53:41,227 [INFO] ==================================================
+2026-05-21 12:53:41,227 [INFO] 持仓监控启动 [快速模式] 2026-05-21 12:53
+2026-05-21 12:53:41,227 [INFO] ==================================================
+2026-05-21 12:53:41,228 [INFO] >>> 第1步：读取持仓表
+2026-05-21 12:53:41,228 [INFO] 读取文件: data/portfolio.xlsx, Sheet: 持仓总表
+2026-05-21 12:53:41,530 [INFO] 加载 748 条活跃持仓
+2026-05-21 12:53:41,531 [INFO] >>> 第2步：拉取行情
+2026-05-21 12:53:41,579 [INFO] 需要拉取: 场内 28 只, 场外基金 38 只
+2026-05-21 12:53:41,580 [INFO] ========================================
+2026-05-21 12:53:41,580 [INFO] >>> 数据源1: AKShare（东方财富）
+2026-05-21 12:53:48,226 [WARNING] [AKShare] 股票行情失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-05-21 12:54:07,349 [INFO] [AKShare] ETF行情成功，共 1473 只
+2026-05-21 12:54:07,384 [INFO] [AKShare] 匹配 17 只
+2026-05-21 12:54:07,384 [INFO] >>> 数据源2: 腾讯财经（11 只未匹配）
+2026-05-21 12:54:07,648 [INFO] [腾讯] 匹配 11 只
+2026-05-21 12:54:07,649 [INFO] 快速模式：跳过场外基金
+2026-05-21 12:54:07,649 [INFO] ========================================
+2026-05-21 12:54:07,650 [INFO] 最终结果: 共获取 28 只行情
+2026-05-21 12:54:07,651 [INFO] >>> 第3步：计算市值和盈亏
+2026-05-21 12:54:07,722 [INFO] 更新 39 只市值
+2026-05-21 12:54:07,724 [INFO] 总市值: 308,886.27 元
+2026-05-21 12:54:07,960 [INFO] >>> 第4步：预警检查
+2026-05-21 12:54:08,066 [INFO] 预警: 13红 8黄
+2026-05-21 12:54:08,069 [INFO] >>> 第5步：生成报告
+2026-05-21 12:54:08,290 [INFO] 报告生成: output\持仓监控_快速_20260521_1254.xlsx
+2026-05-21 12:54:08,291 [INFO] >>> 第6步：保存快照
+2026-05-21 12:54:08,422 [INFO] ==================================================
+2026-05-21 12:54:08,422 [INFO] 运行完成！
+2026-05-21 12:54:08,423 [INFO] 报告位置: output\持仓监控_快速_20260521_1254.xlsx
+2026-05-21 12:54:08,424 [INFO] 总资产: 308,886.27 元
+2026-05-21 12:54:08,424 [INFO] 预警: 13 红, 8 黄
+2026-05-21 12:54:08,424 [INFO] ==================================================

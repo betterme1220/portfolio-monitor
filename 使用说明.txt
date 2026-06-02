@@ -1,0 +1,37 @@
+打开命令提示符（Win + R → 输入 cmd → 回车），然后逐行输入，每行输完按回车：
+
+cd /d D:\Finance\portfolio-monitor
+
+# 日常监控
+python main.py              # 完整模式
+python main.py --quick      # 快速模式（跳过场外）
+
+# 策略管理（独立运行，不影响日常监控）
+python main.py --signal     # 只跑信号观察表
+python main.py --backtest   # 只跑回测 3年（周末跑）
+python main.py --validate   # 只跑信号验证（要累积数据，每月1号跑）
+python main.py --cleanup   #基金清理再平衡
+python main.py --rebalance #再平衡建议
+
+# 定时任务
+python main.py --schedule
+Ctrl + C 停掉它！
+
+
+python -c "import akshare as ak; df=ak.fund_open_fund_info_em(symbol='012349', indicator='单位净值走势'); print(df.tail(3))"
+
+你会看到完整流程：
+
+>>> 第1步：读取持仓表
+>>> 第2步：拉取行情
+>>> 第3步：计算市值和盈亏
+>>> 第4步：预警检查
+>>> 第5步：生成报告
+
+运行完成！
+
+然后：
+
+打开：
+
+D:\Finance\portfolio-monitor\output\
