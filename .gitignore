@@ -9,3 +9,6 @@ output/
 
 # 历史数据
 data/history/~
+__pycache__/
+*.pyc
+~
